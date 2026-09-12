@@ -122,13 +122,13 @@ function updateUI() {
     document.getElementById('home-total-slots').innerText = stats.total;
     document.getElementById('home-occupied-slots').innerText = stats.occupied;
     document.getElementById('home-available-slots').innerText = stats.available;
-    document.getElementById('home-today-revenue').innerText = `$${dailyRevenue.toFixed(2)}`;
+    document.getElementById('home-today-revenue').innerText = `₹${dailyRevenue.toFixed(2)}`;
     
     // Dashboard Stats
     document.getElementById('dash-total-slots').innerText = stats.total;
     document.getElementById('dash-occupied-slots').innerText = stats.occupied;
     document.getElementById('dash-available-slots').innerText = stats.available;
-    document.getElementById('dash-today-revenue').innerText = `$${dailyRevenue.toFixed(2)}`;
+    document.getElementById('dash-today-revenue').innerText = `₹${dailyRevenue.toFixed(2)}`;
 
     // Render Slots according to active panel
     if (activeSection === 'dashboard') {
@@ -310,7 +310,7 @@ function renderActiveVehiclesTable() {
             <td style="font-weight: 700; color: var(--accent-indigo);">${slot.id}</td>
             <td>${formatTime(vehicle.entryTime)}</td>
             <td>${durationData.string}</td>
-            <td style="font-weight:700; color:var(--status-warning);">$${runningFee.toFixed(2)}</td>
+            <td style="font-weight:700; color:var(--status-warning);">₹${runningFee.toFixed(2)}</td>
             <td>
                 <button class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" onclick="addSimulatedTime('${vehicle.token}')">+1 Hr</button>
                 <button class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" onclick="quickCheckout('${vehicle.token}')">Checkout</button>
@@ -364,7 +364,7 @@ function updateActiveDurations() {
             
             // Update Duration and Running Fee columns
             row.cells[5].innerText = durationData.string;
-            row.cells[6].innerText = `$${runningFee.toFixed(2)}`;
+            row.cells[6].innerText = `₹${runningFee.toFixed(2)}`;
         }
     });
 }
@@ -507,8 +507,8 @@ function lookupVehicleForCheckout() {
         document.getElementById('invoice-entry-time').innerText = formatTime(activeCheckoutVehicle.entryTime);
         document.getElementById('invoice-exit-time').innerText = formatTime(now);
         document.getElementById('invoice-duration').innerText = durationData.string;
-        document.getElementById('invoice-rate').innerText = `$${V_RATES[activeCheckoutVehicle.type].toFixed(2)}/hr`;
-        document.getElementById('invoice-total').innerText = `$${finalFee.toFixed(2)}`;
+        document.getElementById('invoice-rate').innerText = `₹${V_RATES[activeCheckoutVehicle.type].toFixed(2)}/hr`;
+        document.getElementById('invoice-total').innerText = `₹${finalFee.toFixed(2)}`;
         
         // Show receipt card
         receiptCard.style.display = 'block';
@@ -643,10 +643,10 @@ function renderReportsDashboard() {
     document.getElementById('rep-occup-num').innerText = stats.occupied;
     
     // 2. Revenue breakdown
-    document.getElementById('rep-rev-car').innerText = `$${revenueByVehicleType.Car.toFixed(2)}`;
-    document.getElementById('rep-rev-bike').innerText = `$${revenueByVehicleType.Bike.toFixed(2)}`;
-    document.getElementById('rep-rev-suv').innerText = `$${revenueByVehicleType.SUV.toFixed(2)}`;
-    document.getElementById('rep-rev-bus').innerText = `$${revenueByVehicleType.Bus.toFixed(2)}`;
+    document.getElementById('rep-rev-car').innerText = `₹${revenueByVehicleType.Car.toFixed(2)}`;
+    document.getElementById('rep-rev-bike').innerText = `₹${revenueByVehicleType.Bike.toFixed(2)}`;
+    document.getElementById('rep-rev-suv').innerText = `₹${revenueByVehicleType.SUV.toFixed(2)}`;
+    document.getElementById('rep-rev-bus').innerText = `₹${revenueByVehicleType.Bus.toFixed(2)}`;
     
     // Progress bar ratios
     const maxRev = Math.max(1, dailyRevenue); // avoid divide by zero
@@ -674,7 +674,7 @@ function renderReportsDashboard() {
             <td>${formatTime(item.entryTime)}</td>
             <td>${formatTime(item.exitTime)}</td>
             <td>${item.duration}</td>
-            <td style="font-weight:700; color:var(--status-success);">$${item.fee.toFixed(2)}</td>
+            <td style="font-weight:700; color:var(--status-success);">₹${item.fee.toFixed(2)}</td>
         `;
         tbody.appendChild(tr);
     });
