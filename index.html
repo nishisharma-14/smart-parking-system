@@ -58,12 +58,7 @@
                             </svg>
                             Search Vehicle
                         </a>
-                        <a class="dropdown-item" onclick="navigateTo('reports')">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"/>
-                            </svg>
-                            Reports & Analytics
-                        </a>
+
                     </div>
                 </li>
 
@@ -539,115 +534,6 @@
 
 
 
-            <!-- ================= REPORTS & ANALYTICS SECTION ================= -->
-            <section id="reports-section" class="page-section">
-                <div class="section-header">
-                    <h2>Reports & Analytics Dashboard</h2>
-                    <p>Track financials, space usage, historical parking transactions, and system activity logs.</p>
-                </div>
-
-                <div class="report-grid">
-                    <!-- Revenue Summary Card -->
-                    <div class="card">
-                        <div class="card-title">
-                            <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor;"><path d="M5 9.2h3V19H5zm5-5h3V19h-3zm5 10h3V19h-3zM2 21h20v2H2z"/></svg>
-                            Revenue by Vehicle Type
-                        </div>
-                        <div style="display:flex; flex-direction:column; gap:1.2rem; margin-top:1rem;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.3rem;">
-                                    <span>Cars (Zone A)</span>
-                                    <strong id="rep-rev-car">₹0.00</strong>
-                                </div>
-                                <div style="background:#cbd5e1; height:8px; border-radius:4px; overflow:hidden;">
-                                    <div id="rep-progress-car" style="background:var(--accent-indigo); width:0%; height:100%; transition:width var(--transition-normal);"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.3rem;">
-                                    <span>Bikes (Zone B)</span>
-                                    <strong id="rep-rev-bike">₹0.00</strong>
-                                </div>
-                                <div style="background:#cbd5e1; height:8px; border-radius:4px; overflow:hidden;">
-                                    <div id="rep-progress-bike" style="background:var(--status-success); width:0%; height:100%; transition:width var(--transition-normal);"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.3rem;">
-                                    <span>SUVs (Zone C)</span>
-                                    <strong id="rep-rev-suv">₹0.00</strong>
-                                </div>
-                                <div style="background:#cbd5e1; height:8px; border-radius:4px; overflow:hidden;">
-                                    <div id="rep-progress-suv" style="background:var(--accent-purple); width:0%; height:100%; transition:width var(--transition-normal);"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.3rem;">
-                                    <span>Buses/Heavy (Zone D)</span>
-                                    <strong id="rep-rev-bus">₹0.00</strong>
-                                </div>
-                                <div style="background:#cbd5e1; height:8px; border-radius:4px; overflow:hidden;">
-                                    <div id="rep-progress-bus" style="background:var(--status-warning); width:0%; height:100%; transition:width var(--transition-normal);"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Usage Breakdown -->
-                    <div class="card">
-                        <div class="card-title">
-                            <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
-                            Space Capacity Occupancy
-                        </div>
-                        <div style="text-align: center; padding: 1.5rem 0;">
-                            <div style="font-size: 3rem; font-weight: 800; line-height: 1; color: var(--accent-indigo);" id="rep-occupancy-percent">0%</div>
-                            <span style="color:var(--text-secondary); font-size:0.85rem;">Overall Lot Capacity Occupied</span>
-                            
-                            <div style="margin-top: 2rem; display: flex; justify-content: space-around; font-size:0.85rem;">
-                                <div>
-                                    <strong style="color: var(--status-success); font-size:1.2rem; display:block;" id="rep-avail-num">40</strong>
-                                    <span>Available Spots</span>
-                                </div>
-                                <div style="border-left: 1px solid #cbd5e1; height:30px;"></div>
-                                <div>
-                                    <strong style="color: var(--status-danger); font-size:1.2rem; display:block;" id="rep-occup-num">0</strong>
-                                    <span>Occupied Spots</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Complete Parking History Log -->
-                <div class="card">
-                    <div class="card-title">
-                        <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor;"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
-                        Archived Parking History
-                    </div>
-                    <div class="table-container">
-                        <table id="history-table">
-                            <thead>
-                                <tr>
-                                    <th>Token ID</th>
-                                    <th>Vehicle Number</th>
-                                    <th>Vehicle Type</th>
-                                    <th>Slot Allocation</th>
-                                    <th>Entry Timestamp</th>
-                                    <th>Exit Timestamp</th>
-                                    <th>Total Duration</th>
-                                    <th>Revenue Generated</th>
-                                </tr>
-                            </thead>
-                            <tbody id="history-tbody">
-                                <!-- Dynamic history log entries -->
-                                <tr>
-                                    <td colspan="8" style="text-align: center; color:var(--text-muted);">No archived transactions found.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
 
         </main>
 

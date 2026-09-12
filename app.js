@@ -104,7 +104,7 @@ function navigateTo(sectionId) {
     const navItem = document.getElementById(`nav-${sectionId}`);
     if (navItem) {
         navItem.classList.add('active');
-    } else if (['dashboard', 'billing', 'search', 'reports'].includes(sectionId)) {
+    } else if (['dashboard', 'billing', 'search'].includes(sectionId)) {
         // Active operations parent if sub-link is clicked
         document.getElementById('nav-operations').classList.add('active');
     }
@@ -134,8 +134,6 @@ function updateUI() {
     if (activeSection === 'dashboard') {
         renderLiveSlotGrid();
         renderActiveVehiclesTable();
-    } else if (activeSection === 'reports') {
-        renderReportsDashboard();
     }
 }
 
@@ -633,52 +631,6 @@ function searchVehicleQuery() {
 }
 
 // Render Reports Page
-function renderReportsDashboard() {
-    // 1. Overall stats
-    const stats = slotManager.getStats();
-    const occupancyPercent = stats.total > 0 ? Math.round((stats.occupied / stats.total) * 100) : 0;
-    
-    document.getElementById('rep-occupancy-percent').innerText = `${occupancyPercent}%`;
-    document.getElementById('rep-avail-num').innerText = stats.available;
-    document.getElementById('rep-occup-num').innerText = stats.occupied;
-    
-    // 2. Revenue breakdown
-    document.getElementById('rep-rev-car').innerText = `₹${revenueByVehicleType.Car.toFixed(2)}`;
-    document.getElementById('rep-rev-bike').innerText = `₹${revenueByVehicleType.Bike.toFixed(2)}`;
-    document.getElementById('rep-rev-suv').innerText = `₹${revenueByVehicleType.SUV.toFixed(2)}`;
-    document.getElementById('rep-rev-bus').innerText = `₹${revenueByVehicleType.Bus.toFixed(2)}`;
-    
-    // Progress bar ratios
-    const maxRev = Math.max(1, dailyRevenue); // avoid divide by zero
-    document.getElementById('rep-progress-car').style.width = `${(revenueByVehicleType.Car / maxRev) * 100}%`;
-    document.getElementById('rep-progress-bike').style.width = `${(revenueByVehicleType.Bike / maxRev) * 100}%`;
-    document.getElementById('rep-progress-suv').style.width = `${(revenueByVehicleType.SUV / maxRev) * 100}%`;
-    document.getElementById('rep-progress-bus').style.width = `${(revenueByVehicleType.Bus / maxRev) * 100}%`;
-    
-    // 3. Render Parking History list
-    const tbody = document.getElementById('history-tbody');
-    tbody.innerHTML = '';
-    
-    if (parkingHistory.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted);">No archived transactions found.</td></tr>`;
-        return;
-    }
-    
-    parkingHistory.forEach(item => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td style="font-family: monospace; font-weight:700;">${item.token}</td>
-            <td style="font-weight:600;">${item.vehicleNumber}</td>
-            <td><span class="badge badge-${item.type.toLowerCase()}">${item.type}</span></td>
-            <td style="font-weight:700; color:var(--accent-indigo);">${item.slot}</td>
-            <td>${formatTime(item.entryTime)}</td>
-            <td>${formatTime(item.exitTime)}</td>
-            <td>${item.duration}</td>
-            <td style="font-weight:700; color:var(--status-success);">₹${item.fee.toFixed(2)}</td>
-        `;
-        tbody.appendChild(tr);
-    });
-}
 
 // Utility: calculate duration between dates
 function calculateDuration(start, end) {
